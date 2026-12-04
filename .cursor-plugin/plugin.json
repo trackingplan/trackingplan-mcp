@@ -1,0 +1,16 @@
+{
+  "name": "trackingplan",
+  "displayName": "Trackingplan",
+  "version": "1.0.0",
+  "description": "Ask the Trackingplan agent about your tracking data. Every answer shows the queries behind it.",
+  "author": {
+    "name": "Trackingplan",
+    "email": "support@trackingplan.com",
+    "url": "https://www.trackingplan.com"
+  },
+  "homepage": "https://www.trackingplan.com/docs/mcp-endpoint",
+  "repository": "https://github.com/trackingplan/trackingplan-mcp",
+  "license": "MIT",
+  "keywords": ["analytics", "digital-analytics", "tracking", "data-quality", "google-tag-manager", "ga4", "consent", "mcp"],
+  "logo": "assets/logo.svg"
+}

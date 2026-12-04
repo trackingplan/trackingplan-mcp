@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.trackingplan/mcp",
+  "title": "Trackingplan",
+  "description": "Ask the Trackingplan agent about your tracking data. Every answer shows the queries behind it.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.trackingplan.com/docs/mcp-endpoint",
+  "icons": [
+    {
+      "src": "https://www.trackingplan.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.trackingplan.com/mcp"
+    }
+  ]
+}

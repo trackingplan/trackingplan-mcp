@@ -1,0 +1,10 @@
+{
+  "name": "trackingplan-mcp",
+  "version": "1.0.0",
+  "description": "Ask the Trackingplan agent about your tracking data. Every answer shows the queries behind it.",
+  "mcpServers": {
+    "trackingplan": {
+      "httpUrl": "https://mcp.trackingplan.com/mcp"
+    }
+  }
+}
