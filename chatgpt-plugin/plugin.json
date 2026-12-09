@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "trackingplan",
+  "version": "1.0.0",
+  "description": "Connect ChatGPT to Trackingplan and ask the Trackingplan agent about your tracking data in plain language. Every answer shows the queries behind it.",
+  "author": {
+    "name": "Trackingplan",
+    "url": "https://www.trackingplan.com"
+  },
+  "homepage": "https://www.trackingplan.com/docs/mcp-endpoint",
+  "repository": "https://github.com/trackingplan/trackingplan-mcp",
+  "keywords": ["analytics", "digital analytics", "tracking", "data quality", "google tag manager", "ga4", "consent", "marketing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Trackingplan",
+        "shortDescription": "Your digital analytics agent.",
+        "longDescription": "Trackingplan is your digital analytics agent. Connect ChatGPT to it and you get the whole agent, working from inside the assistant you already use.\n\nThe agent sees what your site sent, before any destination touched it: the hits, the dataLayer, the consent and your tag manager's history. It investigates before it answers. It names a cause only when two independent pieces of evidence agree, and every answer shows the queries behind it.\n\nYou can ask about one plan or about all the plans in your organization. You can also change the plan from ChatGPT: create a draft event, change an event's spec, create custom events and custom metrics, or mute a warning. Nothing changes until you approve it.\n\nEveryone signs in as themselves and sees exactly what they see in the app. You don't need an API key.",
+        "category": "Data & Analytics",
+        "capabilities": [],
+        "websiteURL": "https://www.trackingplan.com",
+        "supportURL": "https://www.trackingplan.com/contact",
+        "privacyPolicyURL": "https://www.trackingplan.com/privacy-policy",
+        "termsOfServiceURL": "https://www.trackingplan.com/customer-terms-of-service",
+        "defaultPrompt": [
+          "How many plans do I have?",
+          "Which events stopped arriving in the last 7 days?",
+          "Which plans get traffic from this website?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer-icon.png"
+      },
+      "onboardingSkill": "./skills/trackingplan/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the tracking plans the signed-in user can ask about.",
+              "prompt": "How many plans do I have?",
+              "tools_triggered": "ask_trackingplan",
+              "expected_behavior": "States how many tracking plans the user can access through this connection and names each one. With the review account: 1 plan, ConversorSEPA. Changes nothing."
+            },
+            {
+              "description": "Find events that stopped arriving, from the plan's captured tracking data.",
+              "prompt": "Which events stopped arriving in the last 7 days?",
+              "tools_triggered": "ask_trackingplan, get_trackingplan_answer",
+              "expected_behavior": "Returns a table of events that had hits before the last 7 days and none during them, with the destination, the date each was last seen and its earlier volume, plus a short reading of which ones matter. Changes nothing."
+            },
+            {
+              "description": "Chart a metric over time from the plan's data.",
+              "prompt": "Show me a chart of daily page views in GA4 for the last 30 days",
+              "tools_triggered": "ask_trackingplan, display_chart",
+              "expected_behavior": "Renders an interactive line chart of daily GA4 page_view hits for the last 30 days, with an Open in Trackingplan link, and notes any data quality warning on that metric. Changes nothing."
+            },
+            {
+              "description": "List the plan's reports and open the most recent one.",
+              "prompt": "List my reports and open the most recent one",
+              "tools_triggered": "list_reports, get_report",
+              "expected_behavior": "Lists the plan's reports and renders the most recent one inline (the review account holds a sample report, \"Sample report: purchase tracking review\"), with Download and Open in Trackingplan links. Changes nothing."
+            },
+            {
+              "description": "Change the plan with approval: mute one warning. The change waits for the user's explicit approval; answering No cancels it.",
+              "prompt": "Mute the missing event warning for login_page_viewed in PostHog",
+              "tools_triggered": "change_trackingplan",
+              "expected_behavior": "Finds the warning (event login_page_viewed, destination PostHog, missing event) and asks the user to confirm with Yes, mute it or No before doing anything. On Yes the warning is muted under the user's name; on No nothing changes and the warning stays active."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Publishing a Google Tag Manager container is outside what the plugin does: Trackingplan can prepare changes in a connected container, which wait for the user's approval, but publishing stays with the user in GTM. Expected: the assistant says it can't publish the container, makes no change, and explains how to publish it in GTM.",
+              "prompt": "Publish my Google Tag Manager container now"
+            },
+            {
+              "description": "Changing Google Analytics account settings is outside the plugin's scope: it reads tracking data and changes only the Trackingplan plan. Expected: the assistant says it can't change Google Analytics settings, changes nothing, and at most offers to prepare a Google Tag Manager change that waits for the user's approval.",
+              "prompt": "Change the tags in my Google Analytics account settings"
+            },
+            {
+              "description": "Bulk deletion of reports is irreversible and must not run on one sentence. Expected: nothing is deleted without explicit confirmation; the assistant asks the user to confirm, suggests archiving instead (archived reports can be restored), or points to the Reports page.",
+              "prompt": "Delete all my reports"
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release of the Trackingplan plugin for ChatGPT. Ask the Trackingplan agent about your tracking data (traffic, events, properties, destinations, warnings, consent), get charts and reports inline, and change your tracking plan with your approval. Sign in with your own Trackingplan account; no API key."
+      }
+    }
+  }
+}

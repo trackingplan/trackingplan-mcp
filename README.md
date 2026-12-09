@@ -71,6 +71,10 @@ Add this to `cline_mcp_settings.json`:
 
 An agent can follow [`llms-install.md`](llms-install.md) to do it for you.
 
+### ChatGPT
+
+In ChatGPT, open **Plugins**, choose **Add** > **Add custom MCP server**, paste the address and keep OAuth as the authentication. Then type `@Trackingplan` in a chat.
+
 ### Any other client
 
 Add `https://mcp.trackingplan.com/mcp` as an HTTP MCP server.
@@ -87,7 +91,9 @@ You can ask about one plan or about all the plans in your organization. You can 
 
 | Tool | What it does |
 |---|---|
-| `ask_trackingplan` | Asks the agent a question about the plan's data, or asks it for a chart or a report. It also changes the plan, after you approve. |
+| `find_plans` | Lists or searches your plans. Offered when your account can ask about two plans or more. |
+| `ask_trackingplan` | Asks the agent a question about the plan's data, or asks it for a chart. It changes nothing. |
+| `change_trackingplan` | Asks the agent to change the plan or act on it: event specs, custom events and metrics, warning mutes, reports, a draft fix in your Google Tag Manager. Plan changes wait for your approval. |
 | `get_trackingplan_answer` | Fetches the answer of a question that is still running. |
 | `read_trackingplan_attachment` | Reads a table or a file attached to an answer. |
 | `list_reports` | Lists the plan's reports. |
@@ -103,6 +109,7 @@ You can ask about one plan or about all the plans in your organization. You can 
 |---|---|
 | `server.json` | The entry in the official MCP Registry. |
 | `.cursor-plugin/plugin.json`, `mcp.json` | The Cursor plugin. |
+| `chatgpt-plugin/` | The ChatGPT plugin package for OpenAI's plugin directory: `plugin.json` (listing, review test cases, release notes), `mcp.json` (server and OAuth), a skill and the icons. Zip the folder's contents to submit it. |
 | `gemini-extension.json` | The Gemini CLI extension. |
 | `llms-install.md` | Install steps for agents such as Cline. |
 | `assets/` | The logo. |
