@@ -5,11 +5,21 @@
   "description": "Connect ChatGPT to Trackingplan and ask the Trackingplan agent about your tracking data in plain language. Every answer shows the queries behind it.",
   "author": {
     "name": "Trackingplan",
+    "email": "support@trackingplan.com",
     "url": "https://www.trackingplan.com"
   },
   "homepage": "https://www.trackingplan.com/docs/mcp-endpoint",
   "repository": "https://github.com/trackingplan/trackingplan-mcp",
-  "keywords": ["analytics", "digital analytics", "tracking", "data quality", "google tag manager", "ga4", "consent", "marketing"],
+  "keywords": [
+    "analytics",
+    "digital analytics",
+    "tracking",
+    "data quality",
+    "google tag manager",
+    "ga4",
+    "consent",
+    "marketing"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -19,9 +29,9 @@
         "category": "Data & Analytics",
         "capabilities": [],
         "websiteURL": "https://www.trackingplan.com",
-        "supportURL": "https://www.trackingplan.com/contact",
+        "supportURL": "https://www.trackingplan.com/about-us",
         "privacyPolicyURL": "https://www.trackingplan.com/privacy-policy",
-        "termsOfServiceURL": "https://www.trackingplan.com/customer-terms-of-service",
+        "termsOfServiceURL": "https://www.trackingplan.com/terms-conditions",
         "defaultPrompt": [
           "How many plans do I have?",
           "Which events stopped arriving in the last 7 days?",
