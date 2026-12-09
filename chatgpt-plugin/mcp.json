@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "trackingplan": {
+      "type": "streamable-http",
+      "url": "https://mcp.trackingplan.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://oauth.trackingplan.com/authorize",
+            "tokenUrl": "https://oauth.trackingplan.com/token",
+            "registrationUrl": "https://oauth.trackingplan.com/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://mcp.trackingplan.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}
